@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注文完了 | My Café Online</title>
+    <link rel="stylesheet" th:href="@{/css/cafe.css}" href="/css/cafe.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>My Café Online</h1>
+    </header>
+    <main class="container">
+      <section class="order-complete-header">
+        <div class="order-complete-icon" aria-hidden="true">✓</div>
+        <h2>ご注文ありがとうございました</h2>
+        <p>ご注文を正常に受け付けました。</p>
+        <p>注文内容はデータベースへ保存されています。</p>
+      </section>
+      <section class="order-complete-number">
+        <h3>ご注文番号</h3>
+        <p class="order-number-value" th:text="${order.id}">1</p>
+        <p class="order-number-note">お問い合わせの際は、この注文番号をお控えください。</p>
+      </section>
+      <section class="order-confirm-section">
+        <h3>ご注文情報</h3>
+        <dl class="order-customer-details">
+          <dt>注文日時</dt>
+          <dd th:text="${#temporals.format(order.createdAt, 'yyyy/MM/dd HH:mm:ss')}">2026/10/31 10:00:00</dd>
+          <dt>注文状態</dt>
+          <dd><span class="order-status-badge" th:text="${order.status}">PLACED</span></dd>
+          <dt>お名前</dt>
+          <dd th:text="${order.customerName}">山田太郎</dd>
+          <dt>メールアドレス</dt>
+          <dd th:text="${order.email}">taro@example.com</dd>
+          <dt>電話番号</dt>
+          <dd th:text="${order.phoneNumber}">09012345678</dd>
+        </dl>
+      </section>
+      <section class="order-confirm-section">
+        <h3>ご注文商品</h3>
+        <div class="table-scroll">
+          <table class="order-summary-table">
+            <thead>
+              <tr>
+                <th>商品名</th>
+                <th>単価</th>
+                <th>数量</th>
+                <th>小計</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="item : ${orderItems}">
+                <td th:text="${item.productName}">商品名</td>
+                <td><span th:text="${#numbers.formatDecimal(item.unitPrice, 1, 'COMMA', 0, 'POINT')}">350</span>円</td>
+                <td th:text="${item.quantity}">1</td>
+                <td><strong th:text="${#numbers.formatDecimal(item.subtotal, 1, 'COMMA', 0, 'POINT')}">350</strong>円</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="order-confirm-total">
+        <h3>お支払い予定金額</h3>
+        <p class="order-summary-total">合計：<strong th:text="${#numbers.formatDecimal(order.orderTotal, 1, 'COMMA', 0, 'POINT')}">0</strong>円</p>
+        <p class="order-complete-note">※本教材では決済機能を実装していません。表示金額は注文データとして確定した金額です。</p>
+      </section>
+      <section class="order-complete-guide">
+        <h3>注文完了後の状態</h3>
+        <p>ご注文は正常に登録されました。</p>
+        <p>ショッピングカートは初期化されています。</p>
+        <p>続けて別の商品をご注文いただけます。</p>
+      </section>
+      <div class="order-complete-links">
+        <a th:href="@{/customer/products}" class="primary-button">新しく注文する</a>
+        <a th:href="@{/customer/dashboard}" class="primary-button">マイページへ戻る</a>
+      </div>
+      <form th:action="@{/logout}" method="post" class="logout-form">
+        <button type="submit" class="primary-button">ログアウト</button>
+      </form>
+    </main>
+  </body>
+</html>
